@@ -1,0 +1,18 @@
+{
+  "familiar": {
+    "wins": 76,
+    "ties": 52,
+    "losses": 172,
+    "margin": -1.22,
+    "accepted": 483,
+    "failed": 0
+  },
+  "held": {
+    "wins": 64,
+    "ties": 60,
+    "losses": 176,
+    "margin": -1.1666666666666667,
+    "accepted": 597,
+    "failed": 0
+  }
+}

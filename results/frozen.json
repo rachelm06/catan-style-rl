@@ -1,0 +1,18 @@
+{
+  "familiar": {
+    "wins": 0,
+    "ties": 2,
+    "losses": 1,
+    "margin": -2.0,
+    "accepted": 0,
+    "failed": 0
+  },
+  "held": {
+    "wins": 1,
+    "ties": 1,
+    "losses": 1,
+    "margin": -0.6666666666666666,
+    "accepted": 0,
+    "failed": 0
+  }
+}
