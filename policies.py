@@ -23,6 +23,15 @@ def value(hand, o, seat):
     return total
 
 
+
+class Passive:
+    def choose_action(self, observation, available_actions):
+        # just check if "pass" is available, otherwise pick the first action
+        if "pass" in available_actions:
+            return "pass"
+        return "reject"
+        
+
 class Trader:
     def __init__(self, kind):
         self.kind = kind
@@ -41,6 +50,16 @@ class Trader:
                 _, j, x, y = move
             if not hand[x]:
                 return float("-inf")
+
+            if self.kind == "defensive":
+                # compare their score with our score
+                if o["scores"][j] > o["scores"][i]:
+                    # if the opponent has a higher score, prioritize rejecting offers
+                    if move == "accept":
+                        return float("-inf")
+                    else:
+                        return -1  # penalize trades with higher scoring opponents
+            
             after = list(hand)
             after[x] -= 1
             after[y] += 1
@@ -65,6 +84,7 @@ class Trader:
                 score -= (0.14 if o["scores"][j] >= o["scores"][i] else 0.07) * (
                     demand[x] - demand[y]
                 )
+                
             return score
 
         return max(available_actions, key=gain)
